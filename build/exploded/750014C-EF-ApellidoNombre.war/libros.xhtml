@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="es"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>FPOE - Evaluaci&oacute;n</title>
+    </h:head>
+    <h:body>
+
+        <h:form>
+            <p:card title="Gestión de Libros">
+
+                <h:panelGrid columns="3" >
+                    <p:outputLabel value="ISBN" for="isbn" /> 
+                    <h:panelGrid columns="2">
+                        <p:inputNumber id="isbn" decimalPlaces="0" emptyValue="" value="#{lbctrl.libro.isbn}"/>
+                        <p:commandButton icon="pi pi-search" />                    
+                    </h:panelGrid>
+                    <p:message for="isbn" />
+
+                    <p:outputLabel value="Titulo" for="@next" /> 
+                    <p:inputText id="titulo" value="#{lbctrl.libro.titulo}"/>
+                    <p:message for="@previous" />
+
+                    <p:outputLabel value="Autor" for="@next" /> 
+                    <p:inputText id="autor" value="#{lbctrl.libro.autor}"/>
+                    <p:message for="@previous" />
+
+                    <p:outputLabel value="Editorial" for="@next" /> 
+                    <p:selectOneMenu id="editorial" editable="false" converter="selectOneMenuConverter" >
+                        <f:selectItem itemLabel="Seleccione la editorial ..." itemValue="" value="#{lbctrl.libro.editorial}"/>
+                        <f:selectItems value="#{lbctrl.editoriales}" var="ed" itemLabel="#{ed.nombre}" itemValue="#{ed}"/>
+                    </p:selectOneMenu>
+                    <p:message for="@previous" />
+                </h:panelGrid>
+
+                <f:facet name="footer">
+                    <p:commandButton value="Guardar" 
+                                     icon="pi pi-save" 
+                                     action="#{lbctrl.save()}"
+                                     process="@form"
+                                     update="editorial autor titulo isbn mensajes table" />
+                    <p:spacer width="2" />
+                    <p:commandButton value="Cancelar" 
+                                     icon="pi pi-times" 
+                                     action="#{lbctrl.cancel()}"
+                                     process="@this"
+                                     update="editorial autor titulo isbn mensajes"/>
+                </f:facet>
+            </p:card>
+        </h:form>
+
+        <p:messages id="mensajes" globalOnly="true" />
+
+        <p:dataTable var="lb" id="table" >
+            <p:column headerText="Código">#{lb.isbn}</p:column>
+            <p:column headerText="Titulo">#{lb.titulo}</p:column>
+            <p:column headerText="Autor">#{lb.autor}</p:column>
+            <p:column headerText="Editorial">#{lb.editorial}</p:column>
+        </p:dataTable>
+
+    </h:body>
+</html>
