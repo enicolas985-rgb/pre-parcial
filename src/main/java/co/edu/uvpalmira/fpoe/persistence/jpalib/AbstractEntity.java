@@ -41,6 +41,11 @@ public abstract class AbstractEntity implements Serializable {
 
     
     @Override
+    public String toString() {
+        return getClass().getSimpleName() + "-" + id;
+    }
+
+    @Override
     public int hashCode() {
         int hash = 5;
         hash = 97 * hash + Objects.hashCode(this.id);

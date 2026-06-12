@@ -9,7 +9,7 @@ import co.edu.uvpalmira.fpoe.exfinal.persistence.dao.LibroDAO;
 import co.edu.uvpalmira.fpoe.exfinal.persistence.entities.Editorial;
 import co.edu.uvpalmira.fpoe.exfinal.persistence.entities.Libro;
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceUnit;
@@ -20,7 +20,7 @@ import java.util.List;
  *
  * @author ajvelez
  */
-@ApplicationScoped
+@Stateless
 public class BussinessLogicImp implements BusinessLogicInterface {
 
     // AV-TODO: Cambiar
@@ -34,6 +34,7 @@ public class BussinessLogicImp implements BusinessLogicInterface {
     @PostConstruct
     public void init() {
         this.editorialDAO = new EditorialDAO(this.emf);
+        this.libroDAO = new LibroDAO(this.emf);
     }
 
     @Override

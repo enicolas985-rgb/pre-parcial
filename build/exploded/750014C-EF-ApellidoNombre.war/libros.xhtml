@@ -30,8 +30,8 @@
                     <p:message for="@previous" />
 
                     <p:outputLabel value="Editorial" for="@next" /> 
-                    <p:selectOneMenu id="editorial" editable="false" converter="selectOneMenuConverter" >
-                        <f:selectItem itemLabel="Seleccione la editorial ..." itemValue="" value="#{lbctrl.libro.editorial}"/>
+                    <p:selectOneMenu id="editorial" editable="false" converter="selectOneMenuConverter" value="#{lbctrl.libro.editorial}">
+                        <f:selectItem itemLabel="Seleccione la editorial ..." itemValue="" noSelectionOption="true"/>
                         <f:selectItems value="#{lbctrl.editoriales}" var="ed" itemLabel="#{ed.nombre}" itemValue="#{ed}"/>
                     </p:selectOneMenu>
                     <p:message for="@previous" />
@@ -41,7 +41,7 @@
                     <p:commandButton value="Guardar" 
                                      icon="pi pi-save" 
                                      action="#{lbctrl.save()}"
-                                     process="@form"
+                                     process="@this editorial autor titulo isbn"
                                      update="editorial autor titulo isbn mensajes table" />
                     <p:spacer width="2" />
                     <p:commandButton value="Cancelar" 

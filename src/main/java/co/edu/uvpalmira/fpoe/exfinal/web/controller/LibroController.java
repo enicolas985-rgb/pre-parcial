@@ -5,7 +5,6 @@
 package co.edu.uvpalmira.fpoe.exfinal.web.controller;
 
 import jakarta.enterprise.context.SessionScoped;
-import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import java.io.Serializable;
 import java.util.List;
@@ -14,6 +13,7 @@ import co.edu.uvpalmira.fpoe.exfinal.persistence.entities.Editorial;
 import co.edu.uvpalmira.fpoe.exfinal.persistence.entities.Libro;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -26,7 +26,8 @@ import java.util.logging.Logger;
 @SessionScoped
 public class LibroController implements Serializable {
     private Libro libro = new Libro();
-
+    
+    @Inject
     public Libro getLibro() {
         return libro;
     }
@@ -34,8 +35,6 @@ public class LibroController implements Serializable {
     public void setLibro(Libro libro) {
         this.libro = libro;
     }
-    
-    @Inject
     private BusinessLogicInterface logic;
 
     public List<Editorial> getEditoriales() {

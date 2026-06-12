@@ -16,7 +16,7 @@ import jakarta.persistence.NamedQuery;
  */
 @Entity
 @NamedQueries({@NamedQuery(name="Persona.findByNuip",
-        query = "SELECT * FROM Persona as p where p.nuip= :nuip")})
+        query = "SELECT p FROM Persona as p where p.nuip= :nuip")})
 public class Persona extends AbstractEntity{
     @Column(nullable = false, unique = true)
     private long nuip;

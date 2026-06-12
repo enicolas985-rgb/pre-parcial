@@ -7,6 +7,7 @@ package co.edu.uvpalmira.fpoe.exfinal.persistence.entities;
 import co.edu.uvpalmira.fpoe.persistence.jpalib.AbstractEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import java.time.LocalDate;
@@ -17,11 +18,11 @@ import java.time.LocalDate;
  */
 @Entity
 @NamedQueries({@NamedQuery(name="Prestamo.findByEstudiante",
-        query="SELECT * FROM Prestamo as p WHERE p.estudiante=:estudiante")})
+        query="SELECT p FROM Prestamo as p WHERE p.estudiante=:estudiante")})
 public class Prestamo extends AbstractEntity{
-    @Column(nullable=false)
+    @ManyToOne
     private Libro libro;
-    @Column(nullable=false)
+    @ManyToOne
     private Estudiante estudiante;
     @Column(nullable=false)
     private LocalDate fechaRealizacion;

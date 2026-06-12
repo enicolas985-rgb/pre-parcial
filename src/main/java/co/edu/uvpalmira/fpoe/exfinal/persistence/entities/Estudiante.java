@@ -15,7 +15,7 @@ import jakarta.persistence.NamedQuery;
  */
 @Entity
 @NamedQueries({@NamedQuery(name="Estudiante.findByCodigo",
-        query="SELECT * FROM Estudiante as e WHERE e.codigo=:codigo")})
+        query="SELECT e FROM Estudiante as e WHERE e.codigo=:codigo")})
 public class Estudiante extends Persona{
     @Column(nullable = false, unique = true) 
     private long codigo;
