@@ -17,8 +17,8 @@
                     <p:outputLabel value="ISBN" for="isbn" /> 
                     <h:panelGrid columns="2">
                         <p:inputNumber id="isbn" decimalPlaces="0" emptyValue="" value="#{lbctrl.libro.isbn}"/>
-                        <p:commandButton icon="pi pi-search" />                    
-                    </h:panelGrid>
+                        <p:commandButton icon="pi pi-search" action="#{lbctrl.findByISBN(lbctrl.libro.isbn)}" process="@this isbn" update="editorial autor titulo mensajes table" />                    
+                    </h:panelGrid> 
                     <p:message for="isbn" />
 
                     <p:outputLabel value="Titulo" for="@next" /> 
@@ -55,11 +55,11 @@
 
         <p:messages id="mensajes" globalOnly="true" />
 
-        <p:dataTable var="lb" id="table" >
+        <p:dataTable var="lb" id="table" value="#{lbctrl.libros}">
             <p:column headerText="Código">#{lb.isbn}</p:column>
-            <p:column headerText="Titulo">#{lb.titulo}</p:column>
+            <p:column headerText="Titulo">#{lb.titulo}</p:column> 
             <p:column headerText="Autor">#{lb.autor}</p:column>
-            <p:column headerText="Editorial">#{lb.editorial}</p:column>
+            <p:column headerText="Editorial">#{lb.editorial.nombre}</p:column>
         </p:dataTable>
 
     </h:body>

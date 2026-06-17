@@ -27,5 +27,6 @@ public interface BusinessLogicInterface {
     public void guardarLibro(Libro libro) throws SQLIntegrityConstraintViolationException, Exception;
     
     public Libro bucarLibro (long isbn) throws NoResultException, Exception;
+    
 
 }

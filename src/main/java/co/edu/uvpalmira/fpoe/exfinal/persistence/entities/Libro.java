@@ -10,6 +10,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotEmpty;
 
 /**
  *
@@ -19,12 +21,16 @@ import jakarta.persistence.NamedQuery;
 @NamedQueries({@NamedQuery(name="Libro.findByIsbn",
         query="SELECT l FROM Libro as l WHERE l.isbn=:isbn")})
 public class Libro extends AbstractEntity{
+    @Min(value=1)
     @Column(nullable = false, unique = true)
     private long isbn;
+    @NotEmpty
     @Column(nullable = false,length=100)
     private String titulo;
+    @NotEmpty
     @Column(nullable = false,length=30)
     private String autor;
+    @NotEmpty
     @ManyToOne
     private Editorial editorial;
 
